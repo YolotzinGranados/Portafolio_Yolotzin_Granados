@@ -4,3 +4,10 @@
 @media(max-width:380px){.shell{width:calc(100% - 28px)}.hero-system{max-height:300px;min-height:283px}.system-art{transform:scale(.67)}.hero h1{font-size:55px}.hero-role{font-size:17px}.button{padding:0 13px}.feature-content{padding:20px 17px}.skill-grid{grid-template-columns:1fr}.footer{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:430px) and (min-width:381px){.system-art{transform:scale(.70)}}
+
+/* Enlaces independientes a las demos y al código. */
+.card-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:16px 0 4px;font-size:13px;font-weight:650}
+.card-links a{padding:7px 0;text-decoration:none}.card-links a:hover{text-decoration:underline}
+.demo-link{color:#8bbeff}.repo-link{color:#aebfd8}.private-label{font-size:12px;color:#a8b8d2;padding:5px 0}
+.contact-details{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:15px}.contact-details a{font-size:14px;color:#d0e3ff;overflow-wrap:anywhere;text-decoration:none}.contact-details a:hover{text-decoration:underline}
+@media(max-width:420px){.contact-details{flex-direction:column}}

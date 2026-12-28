@@ -7,8 +7,9 @@ const projects = {
     work: ['Desarrollo e integración de la interfaz web y módulos de administración.', 'API FastAPI, persistencia en RDS MySQL y eventos en tiempo real vía WSS.', 'Asistente SOL, laboratorio de visión por computadora y laboratorio sensorial.', 'Integración de una representación 3D del vehículo con Three.js.'],
     learning: 'Arquitectura Full Stack, comunicación cliente-servidor, integración de servicios cloud, interfaces de control, autenticación y pruebas automatizadas.',
     tags: ['FastAPI', 'Python', 'MySQL', 'AWS EC2', 'ESP8266', 'JavaScript', 'Three.js'],
-    links: [{label:'Repositorio GitHub',url:'https://github.com/YolotzinGranados/VehiculoIntegral'}],
-    note: 'Proyecto en consolidación. La validación física, la entrega de comandos y la representación digital se evalúan por separado.'
+    demo:[{label:'Ver demostración',url:'https://yolotzingranados.github.io/VehiculoIntegral/'}],
+    links: [{label:'Ver repositorio',url:'https://github.com/YolotzinGranados/VehiculoIntegral'}],
+    note: 'Aplicación original publicada. La conexión al servidor, el acceso autorizado y las funciones físicas dependen de la disponibilidad del hardware y del backend.'
   },
   erp: {
     category: 'SISTEMA EMPRESARIAL · FULL STACK',
@@ -18,8 +19,9 @@ const projects = {
     work: ['Diseño de módulos administrativos de ventas, inventario, clientes y reportes.', 'Desarrollo de la capa de backend en PHP y acceso a datos MySQL.', 'Desarrollo de una tienda web con catálogo y carrito.', 'Exploración de roles, permisos y facturación.'],
     learning: 'Modelado relacional, operaciones empresariales, desarrollo de API, controles de acceso e interfaces web.',
     tags: ['PHP', 'MySQL', 'PDO', 'HTML', 'CSS', 'JavaScript'],
-    links:[{label:'Repositorio ERP',url:'https://github.com/YolotzinGranados/ERP-Monsters-Inc'},{label:'Repositorio tienda',url:'https://github.com/YolotzinGranados/tienda-de-Monsters-Inc'}],
-    note:'Caso académico; el diseño visual y los flujos de facturación no implican certificación de un sistema comercial.'
+    demo:[{label:'Ver demostración ERP',url:'https://yolotzingranados.github.io/ERP-Monsters-Inc/'}],
+    links:[{label:'Ver repositorio ERP',url:'https://github.com/YolotzinGranados/ERP-Monsters-Inc'},{label:'Ver repositorio tienda',url:'https://github.com/YolotzinGranados/tienda-de-Monsters-Inc'}],
+    note:'Frontend publicado del ERP. Las operaciones de PHP/MySQL requieren un backend activo; la demostración no garantiza acceso a datos, facturación o pagos reales.'
   },
   gastro: {
     category:'APLICACIÓN WEB · REACT',
@@ -29,8 +31,9 @@ const projects = {
     work:['Desarrollo del frontend con React y Vite.', 'Organización de rutas, navegación y vistas por perfil.', 'Integración de peticiones a la API mediante Axios.', 'Vistas de reservaciones, empleados, ventas, cuentas, insumos y reportes.'],
     learning:'Desarrollo por componentes, enrutamiento, consumo de servicios REST y diseño de interfaces empresariales.',
     tags:['React', 'Vite', 'Axios', 'React Router', 'CSS'],
+    demo:[{label:'Ver demostración',url:'demos/gastrohub/'}],
     links:[],
-    note:'Repositorio privado. La demostración y los detalles del backend se incorporarán cuando se autorice su publicación.'
+    note:'Demostración interactiva independiente con datos ficticios, sin acceso al backend ni al código privado del proyecto. El repositorio original permanece privado.'
   },
   vr: {
     category:'COMPUTACIÓN GRÁFICA · WEBXR',
@@ -40,8 +43,9 @@ const projects = {
     work:['Generación de laberintos y escenarios.', 'Detección de colisiones y movimiento del jugador.', 'Patrullaje de enemigos, monedas y lógica de juego.', 'Integración de modelos 3D, animaciones y WebXR.'],
     learning:'Renderizado 3D, interfaces interactivas, detección de colisiones, lógica de juego y tecnologías inmersivas.',
     tags:['Three.js','JavaScript','WebXR','GLTF'],
-    links:[{label:'Videojuego 3D',url:'https://github.com/YolotzinGranados/videojuego-3D'},{label:'Versión VR',url:'https://github.com/YolotzinGranados/RV_videojuego'}],
-    note:'Las dos versiones representan etapas del desarrollo del proyecto.'
+    demo:[{label:'Jugar demostración 3D',url:'demos/videojuego-3d/'}],
+    links:[{label:'Ver repositorio 3D',url:'https://github.com/YolotzinGranados/videojuego-3D'},{label:'Ver repositorio VR',url:'https://github.com/YolotzinGranados/RV_videojuego'}],
+    note:'La demo utiliza el código del videojuego 3D y sus recursos originales. Requiere WebGL, internet y teclado; la versión VR queda disponible como repositorio y necesita validación con visor compatible.'
   },
   leng: {
     category:'ALGORITMOS · PYTHON',
@@ -51,7 +55,9 @@ const projects = {
     work:['Definición de patrones léxicos mediante expresiones regulares.', 'Identificación de elementos del lenguaje y reporte de errores.', 'Validación sintáctica básica y ejecución de instrucciones.', 'Gestión de variables y operaciones aritméticas.'],
     learning:'Lenguajes formales, expresiones regulares, estructuras de control, algoritmos y diseño de intérpretes.',
     tags:['Python','Regex','Análisis léxico','Análisis sintáctico'],
-    links:[{label:'Repositorio GitHub',url:'https://github.com/YolotzinGranados/lengAutomatas'}]
+    demo:[{label:'Ver demostración',url:'demos/lenguajes-automatas/'}],
+    links:[{label:'Ver repositorio',url:'https://github.com/YolotzinGranados/lengAutomatas'}],
+    note:'Ejecuta el analizador Python original en el navegador; conserva las limitaciones actuales de su gramática e intérprete.'
   }
 };
 const dialog=document.querySelector('#project-dialog');
@@ -67,7 +73,10 @@ function openProject(id,trigger){
   const list=el('ul');p.work.forEach(s=>list.append(el('li',s)));nodes.push(list,el('h3','Competencias adquiridas'),el('p',p.learning));
   const tags=el('div','','tags');p.tags.forEach(s=>tags.append(el('span',s)));nodes.push(tags);
   if(p.note)nodes.push(el('p',p.note,'modal-note'));
-  if(p.links.length){const links=el('div','','actions');p.links.forEach((l,i)=>{const a=el('a',l.label,'button '+(i?'secondary':'primary'));a.href=l.url;a.target='_blank';a.rel='noopener';links.append(a);});nodes.push(links)}
+  const actionLinks=el('div','','actions project-links');
+  [...p.demo.map(l=>({...l,kind:'primary'})),...p.links.map(l=>({...l,kind:'secondary'}))].forEach(l=>{const a=el('a',l.label,'button '+l.kind);a.href=l.url;a.target='_blank';a.rel='noopener';actionLinks.append(a)});
+  if(!p.links.length)actionLinks.append(el('span','Repositorio privado','private-label'));
+  nodes.push(actionLinks);
   dialogBody.replaceChildren(...nodes);dialog.showModal();document.body.classList.add('no-scroll');dialog.querySelector('.dialog-close').focus();
 }
 document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>openProject(button.dataset.project,button)));
