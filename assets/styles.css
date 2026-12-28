@@ -11,3 +11,5 @@
 .demo-link{color:#8bbeff}.repo-link{color:#aebfd8}.private-label{font-size:12px;color:#a8b8d2;padding:5px 0}
 .contact-details{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:15px}.contact-details a{font-size:14px;color:#d0e3ff;overflow-wrap:anywhere;text-decoration:none}.contact-details a:hover{text-decoration:underline}
 @media(max-width:420px){.contact-details{flex-direction:column}}
+
+.card-content .demo-hint{font-size:12px;color:#a6bad9;line-height:1.4;margin:11px 0 0;overflow-wrap:anywhere}
