@@ -21,7 +21,7 @@ const projects = {
     tags: ['PHP', 'MySQL', 'PDO', 'HTML', 'CSS', 'JavaScript'],
     demo:[{label:'Ver demostración ERP',url:'https://yolotzingranados.github.io/ERP-Monsters-Inc/'}],
     links:[{label:'Ver repositorio ERP',url:'https://github.com/YolotzinGranados/ERP-Monsters-Inc'},{label:'Ver repositorio tienda',url:'https://github.com/YolotzinGranados/tienda-de-Monsters-Inc'}],
-    note:'Frontend original publicado. El acceso de prueba solo valida campos no vacíos: utiliza demo@example.com y demo (datos ficticios, no credenciales reales). Sus flujos de productos, clientes y ventas son locales; no realizan pagos ni facturación reales. La integración PHP/MySQL depende del backend.'
+    note:'Frontend original publicado. Puedes entrar con el botón «Explorar demo sin cuenta»; no se requieren credenciales reales. Sus flujos de productos, clientes y ventas son locales; no realizan pagos ni facturación reales. La integración PHP/MySQL depende del backend.'
   },
   gastro: {
     category:'APLICACIÓN WEB · REACT',

@@ -13,3 +13,6 @@
 @media(max-width:420px){.contact-details{flex-direction:column}}
 
 .card-content .demo-hint{font-size:12px;color:#a6bad9;line-height:1.4;margin:11px 0 0;overflow-wrap:anywhere}
+
+/* Monograma personal original: icono de navegación y pie. */
+.brand-icon{display:inline-flex;align-items:center;flex:none}.brand-icon img{display:block;object-fit:contain;aspect-ratio:1;border-radius:9px}.footer .brand-icon img{border-radius:7px}
